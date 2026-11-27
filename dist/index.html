@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manish Kumar, final-year engineering student in Pune building backend systems, full-stack applications, and generative AI tools.">
+  <title>Manish Kumar | Software Engineering Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="home">
+    <div class="shell header-inner">
+      <a class="logo" href="#home" aria-label="Manish Kumar, home">MK<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="command" class="icon-button" aria-label="Open quick navigation" aria-haspopup="dialog">⌕</button>
+      <button id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">☾</button>
+      <a class="button small" href="resume.pdf" download>Resume <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="availability">Open to January 2027 internships</p>
+        <h1 id="hero-title">Manish Kumar<span>.</span></h1>
+        <p class="hero-role">Software Development Engineer (SDE)<span>Backend, full stack &amp; generative AI</span></p>
+        <p class="intro">I’m a final-year engineering student in Pune. I build APIs, web applications, and tools that put generative AI to work.</p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="outline" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/manish-git-rgb">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/manish-kumar-b575b3343/">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/mdvTEKAV4a/">LeetCode ↗</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="portrait.webp" alt="Manish Kumar">
+        <figcaption>Pune, India</figcaption>
+      </figure>
+    </section>
+
+    <dl class="stats">
+      <div><dt>Academic CGPA</dt><dd>9.12<span> / 10</span></dd></div>
+      <div><dt>LeetCode problems</dt><dd>200+</dd></div>
+      <div><dt>Graduation year</dt><dd>2027</dd></div>
+      <div><dt>NPTEL certifications</dt><dd>2</dd></div>
+    </dl>
+
+    <section id="projects" class="section">
+      <h2>Selected work</h2>
+      <div id="projectgrid" class="grid projects"></div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <div class="grid two">
+        <article class="about-copy">
+          <p>I’m pursuing a B.Tech in Electronics &amp; Communication Engineering at Bharati Vidyapeeth (Deemed University), Pune.</p>
+          <p>I like tracing how a system works end to end, from the interface and API to the database and background workers. My projects have let me explore asynchronous processing, spatial queries, and document retrieval.</p>
+        </article>
+        <article class="terminal">
+          <h3 class="terminalbar">● ● ● <span>Interactive terminal</span></h3>
+          <div id="output" role="log" tabindex="0">Try help to see the available commands.</div>
+          <form id="terminalform">
+            <label for="cmd"><span class="sr-only">Terminal command</span><span aria-hidden="true">❯</span></label>
+            <input id="cmd" autocomplete="off" spellcheck="false" placeholder="help">
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Technical toolkit</h2>
+      <div id="skillgrid" class="grid skills"></div>
+    </section>
+
+    <section id="education" class="section">
+      <h2>Education &amp; credentials</h2>
+      <div class="grid two">
+        <article>
+          <span class="tag">2023–2027</span>
+          <h3>B.Tech · Electronics &amp; Communication Engineering</h3>
+          <p>Bharati Vidyapeeth (Deemed University), Pune</p>
+          <strong>CGPA 9.12 / 10</strong>
+        </article>
+        <article>
+          <h3>NPTEL certifications</h3>
+          <a class="cert" href="https://drive.google.com/file/d/1-mL8KI-sNmU-O491EYEz-Pj0uXSIiiXv/view?usp=drive_link">Database Management Systems ↗</a>
+          <a class="cert" href="https://drive.google.com/file/d/1zGiuiAN3nQMPYzQurT5kR0z6YlWmPhvT/view?usp=drive_link">Programming, Data Structures and Algorithms using Python ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>I’m open to SDE, backend, full-stack, and AI internships.</p>
+        <a class="email" href="mailto:manish9931158475@gmail.com">manish9931158475@gmail.com ↗</a>
+        <div class="social">
+          <a href="https://github.com/manish-git-rgb">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/manish-kumar-b575b3343/">LinkedIn ↗</a>
+        </div>
+      </div>
+      <form id="contactform">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="button">Open email draft ↗</button>
+        <small>Review and send the draft in your email app.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>© 2026 Manish Kumar</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="project-title">
+    <button class="close icon-button" aria-label="Close case study" autofocus>×</button>
+    <div id="detailbody"></div>
+  </dialog>
+  <dialog id="palette" aria-labelledby="palette-title">
+    <button class="close icon-button" aria-label="Close quick navigation">×</button>
+    <h2 id="palette-title">Quick navigation</h2>
+    <input id="search" type="search" placeholder="Search sections…" aria-label="Search sections" autofocus>
+    <div id="commands"></div>
+  </dialog>
+</body>
+</html>
