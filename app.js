@@ -224,9 +224,11 @@ function setupVisualEffects() {
   let activeHeading;
   let letterCenters;
   let lastRipple;
-  let previewMotion = false;
+  const previewRequested = new URLSearchParams(location.search).get('motion') === 'on';
+  let previewMotion = previewRequested;
   try {
-    previewMotion = sessionStorage.getItem('portfolio-motion-preview') === 'on';
+    if (previewRequested) sessionStorage.setItem('portfolio-motion-preview', 'on');
+    else previewMotion = sessionStorage.getItem('portfolio-motion-preview') === 'on';
   } catch {}
 
   const motionEnabled = () => finePointer.matches && !limitedHardware && (!reducedMotion.matches || previewMotion);
@@ -384,6 +386,7 @@ function setupVisualEffects() {
     const canPreview = finePointer.matches && !limitedHardware && reducedMotion.matches;
     previewButton.hidden = !canPreview;
     previewButton.setAttribute('aria-pressed', String(canPreview && previewMotion));
+    previewButton.textContent = canPreview && previewMotion ? 'Motion on · Disable' : 'Motion off · Enable';
     document.body.classList.toggle('motion-preview', canPreview && previewMotion);
     document.body.classList.toggle('motion-enabled', motionEnabled());
     setHeadingMotion(motionEnabled());
@@ -452,6 +455,11 @@ function setupVisualEffects() {
   });
   previewButton.addEventListener('click', () => {
     previewMotion = !previewMotion;
+    if (!previewMotion && previewRequested) {
+      const url = new URL(location.href);
+      url.searchParams.delete('motion');
+      history.replaceState(history.state, '', url);
+    }
     try {
       sessionStorage.setItem('portfolio-motion-preview', previewMotion ? 'on' : 'off');
     } catch {}
