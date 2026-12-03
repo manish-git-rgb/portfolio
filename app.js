@@ -197,7 +197,6 @@ function setupVisualEffects() {
   const header = $('header');
   const hero = $('.hero');
   const surface = $('.ripple-surface');
-  const previewButton = $('#motion-preview');
   const headings = [...document.querySelectorAll('[data-follow-text]')];
   const root = document.documentElement;
   const nativeScroll = CSS.supports('animation-timeline', 'scroll(root block)');
@@ -224,14 +223,7 @@ function setupVisualEffects() {
   let activeHeading;
   let letterCenters;
   let lastRipple;
-  const previewRequested = new URLSearchParams(location.search).get('motion') === 'on';
-  let previewMotion = previewRequested;
-  try {
-    if (previewRequested) sessionStorage.setItem('portfolio-motion-preview', 'on');
-    else previewMotion = sessionStorage.getItem('portfolio-motion-preview') === 'on';
-  } catch {}
-
-  const motionEnabled = () => finePointer.matches && !limitedHardware && (!reducedMotion.matches || previewMotion);
+  const motionEnabled = () => finePointer.matches && !limitedHardware;
   const schedule = () => {
     if (!frame && !document.hidden) frame = requestAnimationFrame(update);
   };
@@ -291,10 +283,10 @@ function setupVisualEffects() {
     ring.style.top = y + 'px';
     surface.append(ring);
     const animation = ring.animate([
-      { transform: 'scale(.12)', opacity: 0 },
+      { transform: reducedMotion.matches ? 'scale(.65)' : 'scale(.12)', opacity: 0 },
       { offset: .14, opacity: strong ? settings.clickOpacity : settings.rippleOpacity },
-      { transform: strong ? 'scale(2.35)' : 'scale(1.75)', opacity: 0 }
-    ], { duration: settings.rippleDuration, easing: 'ease-out' });
+      { transform: reducedMotion.matches ? 'scale(1.15)' : strong ? 'scale(2.35)' : 'scale(1.75)', opacity: 0 }
+    ], { duration: reducedMotion.matches ? 650 : settings.rippleDuration, easing: 'ease-out' });
     ripples.add(animation);
     const remove = () => {
       ripples.delete(animation);
@@ -365,14 +357,16 @@ function setupVisualEffects() {
       letterCenters = centers;
       activeHeading = heading;
       heading.classList.add('follow-active');
+      const intensity = reducedMotion.matches ? 0.5 : 1;
       centers.forEach(({ letter, x, y }) => {
         const dx = (pointer.x - x) / settings.letterRadius;
         const dy = (pointer.y - y) / settings.letterRadius;
         const proximity = Math.max(0, 1 - Math.hypot(dx, dy)) ** 2;
         if (!proximity && !letter.style.getPropertyValue('--letter-x')) return;
-        letter.style.setProperty('--letter-x', (settings.letterTravel * dx * proximity * 6).toFixed(2) + 'px');
-        letter.style.setProperty('--letter-y', (settings.letterTravel * dy * proximity * 6).toFixed(2) + 'px');
-        letter.style.setProperty('--letter-tilt', (settings.letterTilt * dx * proximity * 6).toFixed(2) + 'deg');
+        const influence = proximity * intensity * 6;
+        letter.style.setProperty('--letter-x', (settings.letterTravel * dx * influence).toFixed(2) + 'px');
+        letter.style.setProperty('--letter-y', (settings.letterTravel * dy * influence).toFixed(2) + 'px');
+        letter.style.setProperty('--letter-tilt', (settings.letterTilt * dx * influence).toFixed(2) + 'deg');
       });
     }
     if (ripple) {
@@ -383,11 +377,6 @@ function setupVisualEffects() {
   }
 
   function refreshMotion() {
-    const canPreview = finePointer.matches && !limitedHardware && reducedMotion.matches;
-    previewButton.hidden = !canPreview;
-    previewButton.setAttribute('aria-pressed', String(canPreview && previewMotion));
-    previewButton.textContent = canPreview && previewMotion ? 'Motion on · Disable' : 'Motion off · Enable';
-    document.body.classList.toggle('motion-preview', canPreview && previewMotion);
     document.body.classList.toggle('motion-enabled', motionEnabled());
     setHeadingMotion(motionEnabled());
     resetHeading();
@@ -452,18 +441,6 @@ function setupVisualEffects() {
     } else {
       invalidateLayout();
     }
-  });
-  previewButton.addEventListener('click', () => {
-    previewMotion = !previewMotion;
-    if (!previewMotion && previewRequested) {
-      const url = new URL(location.href);
-      url.searchParams.delete('motion');
-      history.replaceState(history.state, '', url);
-    }
-    try {
-      sessionStorage.setItem('portfolio-motion-preview', previewMotion ? 'on' : 'off');
-    } catch {}
-    refreshMotion();
   });
   finePointer.addEventListener('change', refreshMotion);
   reducedMotion.addEventListener('change', refreshMotion);
