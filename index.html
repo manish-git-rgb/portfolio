@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
-<body>
+<body id="home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="home">
+  <header>
     <div class="shell header-inner">
       <a class="logo" href="#home" aria-label="Manish Kumar, home">MK<span>.</span></a>
       <nav aria-label="Main navigation">
@@ -27,9 +27,10 @@
 
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="ripple-surface" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="availability">Open to January 2027 internships</p>
-        <h1 id="hero-title">Manish Kumar<span>.</span></h1>
+        <h1 id="hero-title" data-follow-text>Manish Kumar<span>.</span></h1>
         <p class="hero-role">Software Development Engineer (SDE)<span>Backend, full stack &amp; generative AI</span></p>
         <p class="intro">I’m a final-year engineering student in Pune. I build APIs, web applications, and tools that put generative AI to work.</p>
         <div class="actions">
@@ -40,6 +41,7 @@
           <a href="https://github.com/manish-git-rgb">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/manish-kumar-b575b3343/">LinkedIn ↗</a>
           <a href="https://leetcode.com/u/mdvTEKAV4a/">LeetCode ↗</a>
+          <button id="motion-preview" type="button" aria-pressed="false" hidden>Preview motion</button>
         </div>
       </div>
       <figure class="portrait">
@@ -56,7 +58,7 @@
     </dl>
 
     <section id="projects" class="section">
-      <h2>Selected work</h2>
+      <h2 data-follow-text>Selected work</h2>
       <div id="projectgrid" class="grid projects"></div>
     </section>
 
@@ -79,7 +81,7 @@
     </section>
 
     <section id="skills" class="section">
-      <h2>Technical toolkit</h2>
+      <h2 data-follow-text>Technical toolkit</h2>
       <div id="skillgrid" class="grid skills"></div>
     </section>
 
@@ -102,7 +104,7 @@
 
     <section id="contact" class="section contact">
       <div>
-        <h2>Get in touch</h2>
+        <h2 data-follow-text>Get in touch</h2>
         <p>I’m open to SDE, backend, full-stack, and AI internships.</p>
         <a class="email" href="mailto:manish9931158475@gmail.com">manish9931158475@gmail.com ↗</a>
         <div class="social">
